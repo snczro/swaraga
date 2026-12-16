@@ -5,6 +5,7 @@ import '../../core/theme/app_colors.dart';
 import '../arsip/arsip_detail_screen.dart'; // sesuaikan dengan nama file aslimu
 import '../auth/data/auth_service.dart';
 import '../auth/login_screen.dart';
+import '../../core/widgets/swaraga_header.dart';
 
 class ProfilScreen extends StatefulWidget {
   const ProfilScreen({super.key});
@@ -135,14 +136,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppBar(
-        backgroundColor: AppColors.bg,
-        elevation: 0,
-        title: const Text(
-          'Profil',
-          style: TextStyle(color: AppColors.ink, fontWeight: FontWeight.w700),
-        ),
-      ),
+      appBar: const SwaragaAppBar(), // was AppBar(title: 'Profil')
       body: FutureBuilder<List<dynamic>>(
         future: _dataFuture,
         builder: (context, snapshot) {

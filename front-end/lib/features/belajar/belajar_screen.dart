@@ -1,8 +1,11 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
+
 import '../../core/services/culture_service.dart';
 import '../../core/theme/app_colors.dart';
 import 'dance_detail_screen.dart';
+import '../../core/widgets/swaraga_header.dart';
 
 class BelajarScreen extends StatefulWidget {
   const BelajarScreen({super.key});
@@ -12,12 +15,7 @@ class BelajarScreen extends StatefulWidget {
 }
 
 class _BelajarScreenState extends State<BelajarScreen> {
-  final List<String> _levels = [
-    'Semua',
-    'Tingkat Dasar',
-    'Menengah',
-    'Mahir',
-  ];
+  final List<String> _levels = ['Semua', 'Tingkat Dasar', 'Menengah', 'Mahir'];
   String _selectedLevel = 'Semua';
   final TextEditingController _searchController = TextEditingController();
   Timer? _debounce;
@@ -56,7 +54,8 @@ class _BelajarScreenState extends State<BelajarScreen> {
     _debounce = Timer(const Duration(milliseconds: 400), _loadDances);
   }
 
-  void _onDataChanged() { // <-- baru
+  void _onDataChanged() {
+    // <-- baru
     if (mounted) _loadDances();
   }
 
@@ -64,25 +63,20 @@ class _BelajarScreenState extends State<BelajarScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppBar(
-        backgroundColor: AppColors.bg,
-        elevation: 0,
-        title: const Text(
-          'Belajar Tari',
-          style: TextStyle(color: AppColors.ink, fontWeight: FontWeight.w700),
-        ),
-      ),
+      appBar: const SwaragaAppBar(), // was AppBar(title: 'Belajar Tari')
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 12), // top was 4
             child: TextField(
               controller: _searchController,
               onChanged: _onSearchChanged,
               decoration: InputDecoration(
                 hintText: 'Cari nama tarian atau provinsi...',
-                hintStyle:
-                    const TextStyle(fontSize: 13.5, color: AppColors.muted),
+                hintStyle: const TextStyle(
+                  fontSize: 13.5,
+                  color: AppColors.muted,
+                ),
                 prefixIcon: const Icon(Icons.search, color: AppColors.muted),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
@@ -181,14 +175,15 @@ class _BelajarScreenState extends State<BelajarScreen> {
 
                     return InkWell(
                       borderRadius: BorderRadius.circular(16),
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => DanceDetailScreen(dance: dance),
-                        ),
-                      ).then((_) {
-                        if (mounted) _loadDances();
-                      }),
+                      onTap: () =>
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => DanceDetailScreen(dance: dance),
+                            ),
+                          ).then((_) {
+                            if (mounted) _loadDances();
+                          }),
                       child: Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
@@ -210,10 +205,13 @@ class _BelajarScreenState extends State<BelajarScreen> {
                                 errorBuilder: (_, __, ___) => Container(
                                   width: 76,
                                   height: 76,
-                                  color:
-                                      AppColors.primary.withValues(alpha: 0.12),
-                                  child: const Icon(Icons.music_note,
-                                      color: AppColors.primary),
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.12,
+                                  ),
+                                  child: const Icon(
+                                    Icons.music_note,
+                                    color: AppColors.primary,
+                                  ),
                                 ),
                               ),
                             ),
@@ -250,8 +248,10 @@ class _BelajarScreenState extends State<BelajarScreen> {
                                 ],
                               ),
                             ),
-                            const Icon(Icons.chevron_right,
-                                color: AppColors.muted),
+                            const Icon(
+                              Icons.chevron_right,
+                              color: AppColors.muted,
+                            ),
                           ],
                         ),
                       ),

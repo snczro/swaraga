@@ -5,6 +5,8 @@ import '../../core/theme/app_colors.dart';
 import '../arsip/arsip_detail_screen.dart'; // sesuaikan dengan nama file aslimu
 import '../belajar/dance_detail_screen.dart';
 import '../../core/widgets/commons_image.dart';
+import 'package:flutter/material.dart';
+import '../../core/widgets/swaraga_header.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -44,6 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bg,
+      appBar: const SwaragaAppBar(),
       body: SafeArea(
         child: FutureBuilder<Map<String, dynamic>>(
           future: _homeFuture,
@@ -105,27 +108,6 @@ class _HomeScreenState extends State<HomeScreen> {
               child: ListView(
                 padding: const EdgeInsets.all(24),
                 children: [
-                  const Text(
-                    'SWARAGA',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 2.0,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  const Text(
-                    'Jelajahi Gerak & Irama Nusantara',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.ink,
-                      height: 1.25,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-
                   // Filter Chip Provinsi
                   if (provinces.isNotEmpty) ...[
                     SizedBox(

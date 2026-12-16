@@ -6,6 +6,7 @@ import '../../core/services/culture_service.dart';
 import '../../core/theme/app_colors.dart';
 import 'arsip_detail_screen.dart'; // sesuaikan dengan nama file aslimu
 import '../../core/widgets/commons_image.dart';
+import '../../core/widgets/swaraga_header.dart';
 
 class ArsipScreen extends StatefulWidget {
   const ArsipScreen({super.key});
@@ -63,18 +64,11 @@ class _ArsipScreenState extends State<ArsipScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: AppBar(
-        backgroundColor: AppColors.bg,
-        elevation: 0,
-        title: const Text(
-          'Arsip Budaya',
-          style: TextStyle(color: AppColors.ink, fontWeight: FontWeight.w700),
-        ),
-      ),
+      appBar: const SwaragaAppBar(), // was AppBar(title: 'Arsip Budaya')
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 12), // top was 4
             child: TextField(
               controller: _searchController,
               onChanged: _onSearchChanged,
